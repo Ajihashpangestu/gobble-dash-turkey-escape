@@ -98,7 +98,8 @@ export function applyShotPreset(game, name, seed) {
     placeObstacle(game, "fence", 6);
     placeCornArc(game, -70, 5);
     placeObstacle(game, "haybale", 430);
-    placeObstacle(game, "puddle", 640);
+    placeObstacle(game, "knife", 548, { knifeState: "stuck", knifeY: RUN.turkeyGroundY - 74 });
+    placeObstacle(game, "puddle", 660);
     game.world.hideZones.push({ x: game.worldX + 820, width: 190 });
     placeObstacle(game, "fence", 1080);
     game.world.pickups.push({
@@ -120,11 +121,8 @@ export function applyShotPreset(game, name, seed) {
     placeObstacle(game, "knife", 230, { knifeState: "falling", knifeTimer: 0, knifeY: 330 });
     placeObstacle(game, "flame", 640, { flamePhase: 0.5 });
     placeCornArc(game, 430, 3);
-    game.banner = {
-      title: "Stage 3 · The Kitchen Gauntlet",
-      subtitle: "Oven flames and carving knives — dash, duck, don't stop!",
-      age: 0.55,
-    };
+    // No stage banner in this preset: the falling knife, the oven
+    // flame and the dashing turkey carry the shot unobstructed.
     game.messages.push({ text: "+50 corn!", x: 392, y: 330, age: 0.2, color: "#f6c453" });
     return true;
   }

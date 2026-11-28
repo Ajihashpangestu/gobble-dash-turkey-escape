@@ -711,7 +711,11 @@ export function drawTurkey(ctx, turkey, time, mood) {
   ctx.fill();
 
   ctx.save();
-  ctx.translate(x, bodyY);
+  // Draw the turkey a touch larger than its hitbox so it reads at a
+  // glance in screenshots and in play.
+  ctx.translate(x, groundY);
+  ctx.scale(1.13, 1.13);
+  ctx.translate(0, bodyY - groundY);
   ctx.scale(1 + squash, 1 - squash);
   if (turkey.invulnerable > 0 && Math.sin(time * 30) > 0.2) ctx.globalAlpha = 0.55;
   if (!turkey.onGround) ctx.rotate(Math.max(-0.14, Math.min(0.2, turkey.vy / 3200)));
@@ -888,6 +892,7 @@ export function drawFarmer(ctx, turkey, farmer, stageId, time) {
 
   ctx.save();
   ctx.translate(x, baseY - bob);
+  ctx.scale(1.09, 1.09);
 
   // Legs in overalls, pumping.
   ctx.lineCap = "round";
