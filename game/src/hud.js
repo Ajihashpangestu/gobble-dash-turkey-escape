@@ -7,13 +7,13 @@ import { VIEW, RUN, STAGES, PALETTE } from "./config.js";
 const W = VIEW.width;
 const H = VIEW.height;
 
-function panel(ctx, x, y, w, h, fill = "rgba(43, 26, 12, 0.82)") {
+function panel(ctx, x, y, w, h, fill = "rgba(255, 243, 214, 0.95)") {
   ctx.fillStyle = fill;
   ctx.beginPath();
   ctx.roundRect(x, y, w, h, 14);
   ctx.fill();
-  ctx.strokeStyle = "rgba(232, 213, 163, 0.55)";
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = PALETTE.ink;
+  ctx.lineWidth = 2.6;
   ctx.stroke();
 }
 
@@ -42,14 +42,14 @@ export function getButtons(game) {
 function drawButton(ctx, button, hovered, primary = false) {
   ctx.save();
   if (button.round) {
-    ctx.fillStyle = hovered ? "rgba(246, 196, 83, 0.85)" : "rgba(43, 26, 12, 0.55)";
+    ctx.fillStyle = hovered ? "rgba(246, 196, 83, 0.95)" : "rgba(255, 243, 214, 0.92)";
     ctx.beginPath();
     ctx.arc(button.x + button.w / 2, button.y + button.h / 2, button.w / 2, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = "rgba(232, 213, 163, 0.8)";
-    ctx.lineWidth = 2.4;
+    ctx.strokeStyle = PALETTE.ink;
+    ctx.lineWidth = 2.8;
     ctx.stroke();
-    ctx.fillStyle = hovered ? "#2b1a0c" : "#f3e2c7";
+    ctx.fillStyle = PALETTE.ink;
     ctx.font = "bold 17px Georgia, serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -60,17 +60,17 @@ function drawButton(ctx, button, hovered, primary = false) {
       grad.addColorStop(0, hovered ? "#ffb84d" : "#f29b38");
       grad.addColorStop(1, hovered ? "#e07f24" : "#c96a1e");
     } else {
-      grad.addColorStop(0, hovered ? "#6e4a26" : "#54381c");
-      grad.addColorStop(1, hovered ? "#54381c" : "#402a12");
+      grad.addColorStop(0, hovered ? "#fff8e6" : "#fff3d6");
+      grad.addColorStop(1, hovered ? "#f6e3c2" : "#eed3a4");
     }
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.roundRect(button.x, button.y, button.w, button.h, 12);
     ctx.fill();
-    ctx.strokeStyle = primary ? "#ffe9a3" : "rgba(232, 213, 163, 0.6)";
-    ctx.lineWidth = 2.4;
+    ctx.strokeStyle = PALETTE.ink;
+    ctx.lineWidth = 2.6;
     ctx.stroke();
-    ctx.fillStyle = primary ? "#2b1a0c" : "#f3e2c7";
+    ctx.fillStyle = PALETTE.ink;
     ctx.font = `bold ${primary ? 24 : 20}px Georgia, serif`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -99,21 +99,21 @@ function drawHeart(ctx, x, y, filled) {
 
 export function drawHud(ctx, game) {
   const { score, distance, lives, turkey, farmer, stage } = game;
-  panel(ctx, 16, 14, W - 32, 56, "rgba(43, 26, 12, 0.72)");
+  panel(ctx, 16, 14, W - 32, 56);
 
   ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
-  ctx.fillStyle = "#e8d5a3";
+  ctx.fillStyle = "#6e2b20";
   ctx.font = "bold 15px Georgia, serif";
   ctx.fillText("SCORE", 34, 38);
-  ctx.fillStyle = "#ffffff";
+  ctx.fillStyle = PALETTE.ink;
   ctx.font = "bold 27px Georgia, serif";
   ctx.fillText(String(Math.floor(score)).padStart(6, "0"), 34, 64);
 
   // Escape progress: distance bar with stage ticks.
   const barX = 330;
   const barW = 560;
-  ctx.fillStyle = "#e8d5a3";
+  ctx.fillStyle = "#6e2b20";
   ctx.font = "bold 15px Georgia, serif";
   ctx.textAlign = "center";
   ctx.fillText(`ESCAPE ROUTE · ${Math.floor(distance)} m / ${RUN.escapeDistance} m`, barX + barW / 2, 38);
@@ -129,7 +129,7 @@ export function drawHud(ctx, game) {
   ctx.beginPath();
   ctx.roundRect(barX + 2, 48, Math.max(0, (barW - 4) * progress), 11, 5);
   ctx.fill();
-  ctx.fillStyle = "#f3e2c7";
+  ctx.fillStyle = PALETTE.ink;
   for (const s of STAGES.slice(1)) {
     const tx = barX + (s.from / RUN.escapeDistance) * barW;
     ctx.fillRect(tx - 1, 44, 2, 19);
@@ -139,7 +139,7 @@ export function drawHud(ctx, game) {
 
   // Lives.
   ctx.textAlign = "right";
-  ctx.fillStyle = "#e8d5a3";
+  ctx.fillStyle = "#6e2b20";
   ctx.font = "bold 15px Georgia, serif";
   ctx.fillText("LIVES", W - 36, 38);
   for (let i = 0; i < 3; i++) {
@@ -147,9 +147,9 @@ export function drawHud(ctx, game) {
   }
 
   // Dash meter and farmer proximity, stacked at the left.
-  panel(ctx, 16, 80, 252, 64, "rgba(43, 26, 12, 0.62)");
+  panel(ctx, 16, 80, 252, 64);
   ctx.textAlign = "left";
-  ctx.fillStyle = "#e8d5a3";
+  ctx.fillStyle = "#6e2b20";
   ctx.font = "bold 13px Georgia, serif";
   ctx.fillText("FEATHER DASH", 28, 100);
   const dashReady = turkey.dashCooldown <= 0;
@@ -162,11 +162,11 @@ export function drawHud(ctx, game) {
   ctx.beginPath();
   ctx.roundRect(29, 107, 148 * Math.max(0, Math.min(1, dashFrac)), 8, 4);
   ctx.fill();
-  ctx.fillStyle = dashReady ? "#ffe9a3" : "#c9a06a";
+  ctx.fillStyle = dashReady ? "#8a5a00" : "#7a5a34";
   ctx.font = "bold 12px Georgia, serif";
   ctx.fillText(dashReady ? "READY!" : "…", 186, 115);
 
-  ctx.fillStyle = "#e8d5a3";
+  ctx.fillStyle = "#6e2b20";
   ctx.font = "bold 13px Georgia, serif";
   ctx.fillText("FARMER", 28, 134);
   const danger = 1 - Math.max(0, Math.min(1, (farmer.gap - 46) / 420));
@@ -178,16 +178,19 @@ export function drawHud(ctx, game) {
   ctx.beginPath();
   ctx.roundRect(97, 127, 80 * danger, 8, 4);
   ctx.fill();
-  ctx.fillStyle = turkey.hidden ? "#9fd48a" : danger > 0.72 ? "#ff9a9e" : "#c9a06a";
+  ctx.fillStyle = turkey.hidden ? "#3f6b24" : danger > 0.72 ? "#b4232a" : "#7a5a34";
   ctx.font = "bold 12px Georgia, serif";
   ctx.fillText(turkey.hidden ? "HIDDEN" : danger > 0.72 ? "SO CLOSE!" : "CHASING", 186, 135);
 
   // Stage name, small under the bar.
-  ctx.fillStyle = "rgba(43, 26, 12, 0.62)";
+  ctx.fillStyle = "rgba(255, 243, 214, 0.95)";
   ctx.beginPath();
   ctx.roundRect(W / 2 - 190, 80, 380, 30, 9);
   ctx.fill();
-  ctx.fillStyle = "#f3e2c7";
+  ctx.strokeStyle = PALETTE.ink;
+  ctx.lineWidth = 2.2;
+  ctx.stroke();
+  ctx.fillStyle = PALETTE.ink;
   ctx.font = "bold 16px Georgia, serif";
   ctx.textAlign = "center";
   ctx.fillText(stage.name, W / 2, 101);
@@ -197,10 +200,10 @@ export function drawHud(ctx, game) {
     const alpha = Math.max(0, 1 - message.age / 1.1);
     ctx.globalAlpha = alpha;
     ctx.fillStyle = message.color || "#ffe9a3";
-    ctx.font = "bold 21px Georgia, serif";
+    ctx.font = "bold 22px Georgia, serif";
     ctx.textAlign = "center";
-    ctx.strokeStyle = "rgba(43, 26, 12, 0.8)";
-    ctx.lineWidth = 4;
+    ctx.strokeStyle = PALETTE.ink;
+    ctx.lineWidth = 5;
     const y = message.y - message.age * 44;
     ctx.strokeText(message.text, message.x, y);
     ctx.fillText(message.text, message.x, y);
@@ -212,12 +215,12 @@ export function drawHud(ctx, game) {
     const t = game.banner.age;
     const alpha = t < 0.25 ? t / 0.25 : t > 1.7 ? Math.max(0, (2.2 - t) / 0.5) : 1;
     ctx.globalAlpha = alpha;
-    panel(ctx, W / 2 - 330, 196, 660, 92, "rgba(43, 26, 12, 0.85)");
-    ctx.fillStyle = "#ffe9a3";
+    panel(ctx, W / 2 - 330, 196, 660, 92);
+    ctx.fillStyle = "#6e2b20";
     ctx.font = "bold 38px Georgia, serif";
     ctx.textAlign = "center";
     ctx.fillText(game.banner.title, W / 2, 240);
-    ctx.fillStyle = "#f3e2c7";
+    ctx.fillStyle = PALETTE.ink;
     ctx.font = "18px Georgia, serif";
     ctx.fillText(game.banner.subtitle, W / 2, 268);
     ctx.globalAlpha = 1;
@@ -234,32 +237,37 @@ export function isHovered(game, button) {
 }
 
 export function drawTitle(ctx, game) {
-  ctx.fillStyle = "rgba(29, 18, 8, 0.34)";
+  ctx.fillStyle = "rgba(43, 26, 12, 0.16)";
   ctx.fillRect(0, 0, W, H);
   ctx.textAlign = "center";
-  ctx.fillStyle = "#2b1a0c";
-  ctx.font = "bold 92px Georgia, serif";
-  ctx.fillText("GOBBLE DASH", W / 2 + 4, 158);
-  ctx.fillStyle = "#ffe9a3";
-  ctx.fillText("GOBBLE DASH", W / 2, 152);
-  ctx.font = "italic bold 30px Georgia, serif";
-  ctx.fillStyle = "#f4845f";
-  ctx.fillText("— The Great Thanksgiving Escape —", W / 2, 198);
-  ctx.font = "19px Georgia, serif";
-  ctx.fillStyle = "#f3e2c7";
-  ctx.fillText("One turkey. One farmer. One oven with its door open. Run 3,000 metres to Freedom Woods!", W / 2, 236);
+  ctx.font = "bold 98px Georgia, serif";
+  ctx.strokeStyle = PALETTE.ink;
+  ctx.lineWidth = 11;
+  ctx.strokeText("GOBBLE DASH", W / 2, 154);
+  ctx.fillStyle = PALETTE.cream;
+  ctx.fillText("GOBBLE DASH", W / 2, 154);
+  ctx.font = "italic bold 31px Georgia, serif";
+  ctx.lineWidth = 6;
+  ctx.strokeText("— The Great Thanksgiving Escape —", W / 2, 200);
+  ctx.fillStyle = "#ffd97a";
+  ctx.fillText("— The Great Thanksgiving Escape —", W / 2, 200);
+  ctx.font = "bold 19px Georgia, serif";
+  ctx.lineWidth = 4.5;
+  ctx.strokeText("One turkey. One farmer. One oven with its door open. Run 3,000 metres to Freedom Woods!", W / 2, 238);
+  ctx.fillStyle = PALETTE.cream;
+  ctx.fillText("One turkey. One farmer. One oven with its door open. Run 3,000 metres to Freedom Woods!", W / 2, 238);
 
   panel(ctx, W / 2 - 330, 262, 660, 140);
   ctx.font = "bold 17px Georgia, serif";
-  ctx.fillStyle = "#ffe9a3";
+  ctx.fillStyle = "#6e2b20";
   ctx.fillText("HOW THE ESCAPE WORKS", W / 2, 292);
   ctx.font = "16.5px Georgia, serif";
-  ctx.fillStyle = "#f3e2c7";
+  ctx.fillStyle = PALETTE.ink;
   ctx.fillText("Jump fences, duck under carving knives, dash past oven flames,", W / 2, 320);
   ctx.fillText("hide in haystacks when the farmer closes in, and grab corn for speed.", W / 2, 344);
   ctx.fillText("Three hits — or one grab — and dinner is served. Yours.", W / 2, 368);
   if (game.best > 0) {
-    ctx.fillStyle = "#f6c453";
+    ctx.fillStyle = "#8a5a00";
     ctx.font = "bold 16px Georgia, serif";
     ctx.fillText(`Best escape score so far: ${game.best}`, W / 2, 392);
   }
@@ -269,12 +277,12 @@ export function drawTitle(ctx, game) {
   }
 
   if (game.showHowTo) {
-    panel(ctx, W / 2 - 380, 566, 760, 132, "rgba(43, 26, 12, 0.92)");
+    panel(ctx, W / 2 - 380, 566, 760, 132);
     ctx.font = "bold 16px Georgia, serif";
-    ctx.fillStyle = "#ffe9a3";
+    ctx.fillStyle = "#6e2b20";
     ctx.fillText("CONTROLS", W / 2, 592);
     ctx.font = "15.5px Georgia, serif";
-    ctx.fillStyle = "#f3e2c7";
+    ctx.fillStyle = PALETTE.ink;
     ctx.fillText("Space / ↑ / click — jump (again mid-air to flap)      ↓ / S — duck & hide in haystacks", W / 2, 618);
     ctx.fillText("Shift / → / right-click — feather dash      P — pause      M — mute      Enter — confirm", W / 2, 642);
     ctx.fillText("Watch the farmer meter: corn, dashes and hiding push him back. Near misses earn bonus points.", W / 2, 666);
@@ -286,10 +294,10 @@ export function drawPause(ctx, game) {
   ctx.fillRect(0, 0, W, H);
   panel(ctx, W / 2 - 260, 220, 520, 340);
   ctx.textAlign = "center";
-  ctx.fillStyle = "#ffe9a3";
+  ctx.fillStyle = "#6e2b20";
   ctx.font = "bold 44px Georgia, serif";
   ctx.fillText("Catching your breath", W / 2, 286);
-  ctx.fillStyle = "#f3e2c7";
+  ctx.fillStyle = PALETTE.ink;
   ctx.font = "17px Georgia, serif";
   ctx.fillText(`Score ${Math.floor(game.score)} · ${Math.floor(game.distance)} m escaped · ${game.lives} lives left`, W / 2, 318);
   for (const button of getButtons(game)) {
@@ -309,10 +317,10 @@ function drawStats(ctx, game, centerY) {
   ctx.font = "18px Georgia, serif";
   rows.forEach(([label, value], i) => {
     const y = centerY + i * 30;
-    ctx.fillStyle = "#e8d5a3";
+    ctx.fillStyle = "#6e2b20";
     ctx.textAlign = "right";
     ctx.fillText(label, W / 2 - 16, y);
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = PALETTE.ink;
     ctx.textAlign = "left";
     ctx.font = "bold 19px Georgia, serif";
     ctx.fillText(value, W / 2 + 16, y);
@@ -326,10 +334,10 @@ export function drawEnd(ctx, game) {
   ctx.fillRect(0, 0, W, H);
   panel(ctx, W / 2 - 360, 120, 720, 380);
   ctx.textAlign = "center";
-  ctx.fillStyle = escaped ? "#b7e39a" : "#ff9a9e";
+  ctx.fillStyle = escaped ? "#3f6b24" : "#b4232a";
   ctx.font = "bold 64px Georgia, serif";
   ctx.fillText(escaped ? "FREE AT LAST!" : "CAUGHT!", W / 2, 196);
-  ctx.fillStyle = "#f3e2c7";
+  ctx.fillStyle = PALETTE.ink;
   ctx.font = "italic 20px Georgia, serif";
   ctx.fillText(
     escaped
